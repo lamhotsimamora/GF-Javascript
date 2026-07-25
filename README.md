@@ -860,6 +860,22 @@ _getLocation(function(result){
 
 ----------------------------------------------
 
+## Unit Tests
+
+The library is covered by a [Jest](https://jestjs.io/) test suite running in a jsdom browser environment.
+
+```bash
+npm install
+npm test              # run the suite
+npm run test:coverage # run the suite with a coverage report
+```
+
+`JS/GF-1.js` is a plain browser script without exports, so `tests/gf-transform.js` is a small Jest
+transformer that appends an export epilogue when the file is required by a test. The shipped
+library source is never modified.
+
+----------------------------------------------
+
 ## License
 
 The MIT License (MIT) - see [`LICENSE.md`](https://raw.githubusercontent.com/lamhotsimamora/GF-Javascript/master/LICENSE) for more details
