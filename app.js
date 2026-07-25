@@ -10,6 +10,23 @@
      'part12','part13',"Get-Start","All-Function"
   ]
 
+  // Documentation parts, in the same order as documentationPage[1..13].
+  const documentationPart = [
+     { file: "part-one"     , trigger: ["part_one","part_one_one"] },
+     { file: "part-two"     , trigger: ["part_two"]                },
+     { file: "part-three"   , trigger: ["part_three"]              },
+     { file: "part-four"    , trigger: ["part_four"]               },
+     { file: "part-five"    , trigger: ["part_five"]               },
+     { file: "part-six"     , trigger: ["part_six"]                },
+     { file: "part-seven"   , trigger: ["part_seven"]              },
+     { file: "part-eight"   , trigger: ["part_eight"]              },
+     { file: "part-nine"    , trigger: ["part_nine"]               },
+     { file: "part-ten"     , trigger: ["part_ten"]                },
+     { file: "part-eleven"  , trigger: ["part_eleven"]             },
+     { file: "part-twelve"  , trigger: ["part_twelve"]             },
+     { file: "part-thirteen", trigger: ["part_thirteen"]           }
+  ]
+
    _saveStorage("page",documentationPage[0]);
   
   _loadDoc("./component/intro.gf","display_intro");
@@ -28,6 +45,29 @@
              _printTo("display_load",r);
         });
   }
+
+  // Load the documentation part stored at documentationPage[i].
+  function loadPart(i)
+  {
+       const part = documentationPart[i - 1];
+
+       _loadDoc("./code/"+part.file+".html",function(res){
+             if (res)
+             {
+                 _printTo(display,res);
+                 _loadDoc("./code/"+part.file+".js",script,_ajaxSetup.header,"script"); 
+                 _saveStorage("page",documentationPage[i]);
+                 now_page = _getStorage("page"); 
+             }
+        });
+  }
+
+  documentationPart.forEach(function(part,index){
+       _bindClick(part.trigger,function(){
+            loadPart(index + 1);
+       });
+  });
+
    _onClick("btn_get_start",function(){
         getStart();
   });
@@ -48,292 +88,21 @@
          _saveStorage("page",documentationPage[15]);
   }
 
-  function part1()
-  {
-    _loadDoc("./code/part-one.html",function(res){
-           if (res)
-           {
-                _printTo(display,res);
-                _loadDoc("./code/part-one.js",script,_ajaxSetup.header,"script"); 
-                _saveStorage("page",documentationPage[1]);
-                now_page = _getStorage("page"); 
-           }
-      });
-
-  }
-  function part2()
-  {
-     _loadDoc("./code/part-two.html",function(res){
-             if (res)
-             {
-                 _printTo(display,res);
-                 _loadDoc("./code/part-two.js",script,_ajaxSetup.header,"script"); 
-                  _saveStorage("page",documentationPage[2]);
-                  now_page = _getStorage("page"); 
-             }
-        });
-  }
-  function part3()
-  {
-     _loadDoc("./code/part-three.html",function(res){
-             if (res)
-             {
-                 _printTo(display,res);
-                 _loadDoc("./code/part-three.js",script,_ajaxSetup.header,"script"); 
-                 _saveStorage("page",documentationPage[3]);
-                  now_page = _getStorage("page"); 
-             }
-          });
-  }
-   function part4()
-  {
-          _loadDoc("./code/part-four.html",function(res){
-             if (res)
-             {
-                 _printTo(display,res);
-                 _loadDoc("./code/part-four.js",script,_ajaxSetup.header,"script"); 
-                 _saveStorage("page",documentationPage[4]);
-                  now_page = _getStorage("page"); 
-             }
-        });
-
-  }
-  function part5()
-  {
-       _loadDoc("./code/part-five.html",function(res){
-             if (res)
-             {
-                 _printTo(display,res);
-                 _loadDoc("./code/part-five.js",script,_ajaxSetup.header,"script"); 
-                 _saveStorage("page",documentationPage[5]);
-                  now_page = _getStorage("page"); 
-             }
-        });
-
-  }
-  function part6()
-  {
-       _loadDoc("./code/part-six.html",function(res){
-             if (res)
-             {
-                 _printTo(display,res);
-                 _loadDoc("./code/part-six.js",script,_ajaxSetup.header,"script"); 
-                 _saveStorage("page",documentationPage[6]);
-                  now_page = _getStorage("page"); 
-
-             }
-        });
-
-  }
-  function part7()
-  {
-
-       _loadDoc("./code/part-seven.html",function(res){
-             if (res)
-             {
-                 _printTo(display,res);
-                 _loadDoc("./code/part-seven.js",script,_ajaxSetup.header,"script"); 
-                 _saveStorage("page",documentationPage[7]);
-                  now_page = _getStorage("page"); 
-             }
-        });
-  }
-
-  function part8()
-  {
-        _loadDoc("./code/part-eight.html",function(res){
-             if (res)
-             {
-                 _printTo(display,res);
-                 _loadDoc("./code/part-eight.js",script,_ajaxSetup.header,"script"); 
-                 _saveStorage("page",documentationPage[8]);
-                  now_page = _getStorage("page"); 
-             }
-        });
-
-  }
-   function part9()
-  {
-       _loadDoc("./code/part-nine.html",function(res){
-             if (res)
-             {
-                 _printTo(display,res);
-                 _loadDoc("./code/part-nine.js",script,_ajaxSetup.header,"script"); 
-                 _saveStorage("page",documentationPage[9]);
-                  now_page = _getStorage("page"); 
-             }
-        });
-
-  }
-   function part10()
-  {
-       _loadDoc("./code/part-ten.html",function(res){
-             if (res)
-             {
-                 _printTo(display,res);
-                 _loadDoc("./code/part-ten.js",script,_ajaxSetup.header,"script"); 
-                 _saveStorage("page",documentationPage[10]);
-                  now_page = _getStorage("page"); 
-             }
-        });
-
-  }
-   function part11()
-  {
-       _loadDoc("./code/part-eleven.html",function(res){
-             if (res)
-             {
-                 _printTo(display,res);
-                 _loadDoc("./code/part-eleven.js",script,_ajaxSetup.header,"script"); 
-                   _saveStorage("page",documentationPage[11]);
-                  now_page = _getStorage("page"); 
-             }
-        });
-
-  }
-   function part12()
-  {
-       _loadDoc("./code/part-twelve.html",function(res){
-             if (res)
-             {
-                 _printTo(display,res);
-                 _loadDoc("./code/part-twelve.js",script,_ajaxSetup.header,"script"); 
-                   _saveStorage("page",documentationPage[12]);
-                  now_page = _getStorage("page"); 
-             }
-        });
-
-  }
-
-    function part13()
-  {
-       _loadDoc("./code/part-thirteen.html",function(res){
-             if (res)
-             {
-                 _printTo(display,res);
-                 _loadDoc("./code/part-thirteen.js",script,_ajaxSetup.header,"script"); 
-                   _saveStorage("page",documentationPage[13]);
-                  now_page = _getStorage("page"); 
-             }
-        });
-
-  }
- _onClick("part_one_one",function(){
-       part1();
-  });
-  _onClick("part_one",function(){
-       part1();
-  });
-
-  _onClick("part_two",function(){
-      part2();
-  });
-
-   _onClick("part_three",function(){
-     part3();
-  });
-
-  _onClick("part_four",function(){
-      part4();
-  });
-
-  _onClick("part_five",function(){
-       part5();
-  });
-   _onClick("part_six",function(){
-       part6();
-  });
-
-
-  _onClick("part_seven",function(){
-       part7();
-  });
-   _onClick("part_eight",function(){
-      part8();
-  });
-  _onClick("part_nine",function(){
-       part9();
-  });
-
-  _onClick("part_ten",function(){
-       part10();
-  });
-
-  _onClick("part_eleven",function(){
-       part11();
-  });
-
-  _onClick("part_twelve",function(){
-       part12();
-  });
-  _onClick("part_thirteen",function(){
-       part13();
-  });
-
-
   function message(a,b)
   {
     return '<article class="message is-success"><div class="message-body"> <p>'+a+'</p>  '+b+' </div> </article>';
   }
+
+  // Insert browses to the next part, and back to the first one after the last.
   _keyCustom(function(){
-       if (now_page==='home')
+       const current = documentationPage.indexOf(now_page);
+
+       if (current < 0 || current > documentationPart.length)
        {
-          part1(); 
+            return;
        }
-       else if(now_page==='part1')
-       {
-            part2();
-  
-       }
-         else if(now_page==='part2')
-       {
-           part3();
-       }
-        else if(now_page==='part3')
-       {
-          part4();
-       }
-        else if(now_page==='part4')
-       {
-           part5();
-         
-       }
-        else if(now_page==='part5')
-       {
-           part6();
-       }
-        else if(now_page==='part6')
-       {
-           part7();
-       }
-        else if(now_page==='part7')
-       {
-           part8();
-       }
-        else if(now_page==='part8')
-       {
-           part9();
-       }
-        else if(now_page==='part9')
-       {
-           part10();
-       }
-        else if(now_page==='part10')
-       {
-           part11();
-       }
-        else if(now_page==='part11')
-       {
-           part12();
-       }
-         else if(now_page==='part12')
-       {
-           part13();
-       }
-         else if(now_page==='part13')
-       {
-           part1();
-       }
+
+       loadPart((current < documentationPart.length) ? current + 1 : 1);
   },_keyCode.insert);
 
     
@@ -348,4 +117,3 @@ _keyCustom(function(){
 _keyCustom(function(){
     allFunction();
 },_keyCode.f4);
-

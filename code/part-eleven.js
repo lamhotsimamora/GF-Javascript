@@ -13,30 +13,15 @@ _onClick('btn_test',function(){
 
 _onClick("btn_query",function(){
 	_qSelectorBackgroundCol(".my_class",rndm_clr[ii]);
-	if (ii==2)
-	{
-		ii=0;
-	}
-	else
-	{
-		ii++;
-	}
-	
+	ii = _nextIndex(ii,rndm_clr.length);
+
 	_qSelectorHTML("#my_div",_randomStr(15));
 });
 
 
 _onClick("btn_query_all",function(){
 	_qSelectorBackgroundCol(".my_class",rndm_clr[ii],true);
-	if (ii==2)
-	{
-		ii=0;
-	}
-	else
-	{
-		ii++;
-	}
-
+	ii = _nextIndex(ii,rndm_clr.length);
 });
 
 
