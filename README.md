@@ -83,6 +83,27 @@ You will be see log on console, and you can disable the console log with change 
 3. If you find this code ```var run_console  = false;```, change to ``` true ```, and the end the code will be 
 ``` var run_console  = true; ```
 
+----------------------------------------------
+## Error Handling
+Runtime errors are always reported with ```console.error```, even when ```run_console``` is ``` false ```. Set ```run_console``` to ``` true ``` if you also want the colored debug log.
+
+You can send every error to your own handler (logger, monitoring service, ...) with ```_setErrorHandler```
+```
+_setErrorHandler(function(error, source){
+    // source is the name of the function that failed, for example "_getById"
+    myLogger.send(source + " -> " + error);
+});
+```
+Every AJAX function (```_requestGET```, ```_requestPOST```, ```_requestPUT```, ```_requestDELETE```, ```_loadDoc```) reports and forwards failures to your callback : the callback receives the HTTP status for any response that is not ``` 200 ``` and ``` 0 ``` when the request could not be sent at all (network error or timeout).
+```
+_requestGET("./server/json.php", function(r){
+     if (typeof r === "number") {
+         alert("Request failed : " + r);
+         return;
+     }
+     _printTo("display", r);
+});
+```
 
 
 ## Demo On Youtube
